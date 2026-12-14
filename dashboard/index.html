@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tebak Edge — live agent dashboard</title>
+<style>
+  :root { color-scheme: dark; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #0d1117; color: #e6edf3; margin: 0; padding: 0 16px 48px; }
+  header { padding: 20px 0 8px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #8b949e; font-size: 13px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.dry-run { background: #30363d; color: #e6edf3; }
+  .badge.approve { background: #9e6a03; color: #fff; }
+  .badge.auto { background: #1a7f37; color: #fff; }
+  .badge.kill-on { background: #da3633; color: #fff; }
+  .badge.kill-off { background: #1a7f37; color: #fff; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 12px; }
+  .card .label { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #8b949e; }
+  .card .value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .card .note { font-size: 12px; color: #8b949e; margin-top: 2px; }
+  section { margin-top: 24px; }
+  h2 { font-size: 16px; border-bottom: 1px solid #30363d; padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #21262d; vertical-align: top; }
+  th { color: #8b949e; font-weight: 600; }
+  a { color: #58a6ff; }
+  .mono { font-family: ui-monospace, monospace; font-size: 12px; }
+  button { background: #da3633; color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .warn { background: #3d2b00; border: 1px solid #9e6a03; color: #ffd479; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 12px; }
+  .ok { color: #3fb950; } .bad { color: #f85149; }
+  #chart { width: 100%; height: 220px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; }
+  footer { margin-top: 32px; color: #8b949e; font-size: 12px; }
+  select { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tebak Edge — live agent dashboard</h1>
+  <div class="sub">Autonomous prediction-market agent on Solana devnet (pm-AMM), priced with CoinGecko data. Test funds only — no real money.</div>
+  <div style="margin-top:8px">
+    <span id="modeBadge" class="badge dry-run">…</span>
+    <span id="killBadge" class="badge kill-off">kill switch: …</span>
+    <span class="sub" id="updated">loading…</span>
+  </div>
+</header>
+
+<section>
+  <h2>Kill switch</h2>
+  <button id="killBtn">Stop the agent (kill switch)</button>
+  <span id="killMsg" class="sub" style="margin-left:8px"></span>
+  <div class="warn" id="killNote" style="display:none"></div>
+</section>
+
+<section>
+  <div class="cards">
+    <div class="card"><div class="label">Spent today</div><div class="value" id="spentToday">–</div><div class="note">cap <span id="capDay">–</span> mUSDC/day</div></div>
+    <div class="card"><div class="label">Spent total</div><div class="value" id="spentTotal">–</div><div class="note">mUSDC (test USDC)</div></div>
+    <div class="card"><div class="label">Position value</div><div class="value" id="posValue">–</div><div class="note">mUSDC at live market prices</div></div>
+    <div class="card"><div class="label">P&amp;L</div><div class="value" id="pnl">–</div><div class="note">position value + claimed − spent</div></div>
+    <div class="card"><div class="label">Wallet</div><div class="value mono" id="wallet" style="font-size:13px">–</div><div class="note">devnet agent wallet</div></div>
+    <div class="card"><div class="label">Queued trades</div><div class="value" id="queueCount">–</div><div class="note">waiting for approval</div></div>
+  </div>
+  <div class="warn" id="posWarn" style="display:none"></div>
+</section>
+
+<section>
+  <h2>Positions</h2>
+  <table id="posTable"><thead><tr><th>Market</th><th>YES</th><th>NO</th><th>YES price</th><th>Value (mUSDC)</th></tr></thead><tbody><tr><td colspan="5">loading…</td></tr></tbody></table>
+</section>
+
+<section>
+  <h2>Edge chart — fair probability vs market price</h2>
+  <label class="sub">Market: <select id="chartMarket"></select></label>
+  <canvas id="chart" width="900" height="220"></canvas>
+  <div class="sub">Blue = fair probability (CoinGecko model) · Orange = market price (pm-AMM). Gap = edge.</div>
+</section>
+
+<section>
+  <h2>Approval queue <span class="sub">(approve mode — trades execute only after approval)</span></h2>
+  <table id="queueTable"><thead><tr><th>Queued at</th><th>Market</th><th>Side</th><th>Amount (mUSDC)</th><th>Edge</th><th>Reason</th></tr></thead><tbody><tr><td colspan="6">loading…</td></tr></tbody></table>
+</section>
+
+<section>
+  <h2>Decision feed <span class="sub">(newest first — every decision cites its CoinGecko source)</span></h2>
+  <table id="decTable"><thead><tr><th>Time (UTC)</th><th>Market</th><th>Spot / strike</th><th>Fair</th><th>Market</th><th>Edge</th><th>Side</th><th>Amount</th><th>Action</th><th>CoinGecko source</th><th>Tx</th></tr></thead><tbody><tr><td colspan="11">loading…</td></tr></tbody></table>
+</section>
+
+<footer>
+  Data provided by CoinGecko API. Solana devnet only — test funds, no real money, no mainnet.
+  Every decision cites the CoinGecko price, timestamp and endpoint it used; every executed trade links to its Solana Explorer (devnet) transaction.
+</footer>
+
+<script>
+let DATA = null;
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fmtUsd(n) { return (n === null || n === undefined || isNaN(n)) ? "–" : "$" + Number(n).toFixed(2); }
+function fmtPct(n) { return (n === null || n === undefined || isNaN(n)) ? "–" : (Number(n) * 100).toFixed(1) + "%"; }
+function fmtM(n) { return (n === null || n === undefined || isNaN(n)) ? "–" : Number(n).toFixed(2); }
+function shortAddr(a) { return a ? a.slice(0, 4) + "…" + a.slice(-4) : "–"; }
+function txLink(sig) {
+  return sig ? `<a href="https://explorer.solana.com/tx/${esc(sig)}?cluster=devnet" target="_blank" rel="noopener">${esc(sig.slice(0, 8))}…</a>` : "–";
+}
+function cgCite(d) {
+  const eps = (d.coingecko || []).map((c) => esc(c.endpoint)).join(", ") || "–";
+  const at = (d.coingecko && d.coingecko[0] && d.coingecko[0].fetchedAt) || d.at || "";
+  return `<span class="mono">${eps}</span><br><span class="sub">${esc(at)} · spot ${fmtUsd(d.spot)}</span>`;
+}
+
+async function load() {
+  try {
+    const r = await fetch("decisions.json", { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    DATA = await r.json();
+    render();
+  } catch (e) {
+    document.getElementById("updated").textContent = "could not load decisions.json (" + e.message + ")";
+  }
+}
+
+function render() {
+  const d = DATA;
+  const modeBadge = document.getElementById("modeBadge");
+  modeBadge.textContent = "mode: " + d.mode;
+  modeBadge.className = "badge " + d.mode;
+  const killBadge = document.getElementById("killBadge");
+  killBadge.textContent = "kill switch: " + (d.killSwitchActive ? "ACTIVE" : "off");
+  killBadge.className = "badge " + (d.killSwitchActive ? "kill-on" : "kill-off");
+  document.getElementById("killBtn").disabled = !!d.killSwitchActive;
+  document.getElementById("updated").textContent = "updated " + d.generatedAt + " · decisions: " + d.decisions.length;
+  document.getElementById("spentToday").textContent = fmtM(d.spentTodayMusdc);
+  document.getElementById("capDay").textContent = d.caps.maxPerDayMusdc;
+  document.getElementById("spentTotal").textContent = fmtM(d.spentTotalMusdc);
+  document.getElementById("posValue").textContent = fmtM(d.positionValueMusdc);
+  const pnl = document.getElementById("pnl");
+  pnl.textContent = d.pnlMusdc === null ? "–" : (d.pnlMusdc >= 0 ? "+" : "") + fmtM(d.pnlMusdc);
+  pnl.className = "value " + (d.pnlMusdc === null ? "" : d.pnlMusdc >= 0 ? "ok" : "bad");
+  document.getElementById("wallet").textContent = shortAddr(d.wallet);
+  document.getElementById("queueCount").textContent = d.queue.length;
+
+  const posWarn = document.getElementById("posWarn");
+  if (d.positionsUnavailable) {
+    posWarn.style.display = "block";
+    posWarn.textContent = "Positions unavailable: " + d.positionsUnavailable + " — showing decision feed only.";
+  } else {
+    posWarn.style.display = "none";
+  }
+
+  const posBody = document.getElementById("posTable").querySelector("tbody");
+  posBody.innerHTML = d.positions.length === 0
+    ? `<tr><td colspan="5">${d.positionsUnavailable ? "unavailable" : "no positions yet — agent has not traded"}</td></tr>`
+    : d.positions.map((p) => `<tr><td>${esc(p.question)}<br><span class="sub mono">${esc(p.marketPda.slice(0, 8))}…</span></td><td>${fmtM(p.yesBalance)}</td><td>${fmtM(p.noBalance)}</td><td>${fmtPct(p.yesPrice)}</td><td>${fmtM(p.valueMusdc)}</td></tr>`).join("");
+
+  const qBody = document.getElementById("queueTable").querySelector("tbody");
+  qBody.innerHTML = d.queue.length === 0
+    ? `<tr><td colspan="6">queue empty — nothing waiting for approval</td></tr>`
+    : d.queue.map((q) => `<tr><td>${esc(q.at || "")}</td><td>${esc(q.marketQuestion || q.marketPda || "")}</td><td>${esc(q.side || "")}</td><td>${fmtM(q.amountMusdc)}</td><td>${fmtPct(q.edgePoints)}</td><td>${esc((q.verdict && q.verdict.reason) || "")}</td></tr>`).join("");
+
+  const decBody = document.getElementById("decTable").querySelector("tbody");
+  decBody.innerHTML = d.decisions.length === 0
+    ? `<tr><td colspan="11">no decisions yet</td></tr>`
+    : d.decisions.map((x) => `<tr><td>${esc(x.at)}</td><td>${esc(x.question)}<br><span class="sub">${esc(x.coinId)}</span></td><td>${fmtUsd(x.spot)} / ${fmtUsd(x.strike)}</td><td>${fmtPct(x.fairProb)}</td><td>${fmtPct(x.marketPrice)}</td><td>${fmtPct(x.edgePoints)}</td><td>${esc(x.side || "–")}</td><td>${fmtM(x.amountMusdc)}</td><td>${esc(x.action)}<br><span class="sub">${esc(x.reason)}</span></td><td>${cgCite(x)}</td><td>${txLink(x.txSignature)}</td></tr>`).join("");
+
+  buildMarketSelect();
+  drawChart();
+}
+
+function buildMarketSelect() {
+  const sel = document.getElementById("chartMarket");
+  const coins = [...new Set(DATA.edgeSeries.map((e) => e.coinId))];
+  const prev = sel.value;
+  sel.innerHTML = coins.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  if (coins.includes(prev)) sel.value = prev;
+}
+
+function drawChart() {
+  const canvas = document.getElementById("chart");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const coin = document.getElementById("chartMarket").value;
+  const pts = DATA.edgeSeries.filter((e) => e.coinId === coin).sort((a, b) => a.at.localeCompare(b.at));
+  if (pts.length === 0) {
+    ctx.fillStyle = "#8b949e"; ctx.font = "14px system-ui";
+    ctx.fillText("No data points for this market yet.", 16, H / 2);
+    return;
+  }
+  const padL = 44, padR = 12, padT = 12, padB = 24;
+  const x0 = padL, x1 = W - padR, y0 = padT, y1 = H - padB;
+  const xs = pts.map((_, i) => x0 + (i / Math.max(1, pts.length - 1)) * (x1 - x0));
+  const yFor = (v) => y1 - v * (y1 - y0);
+  ctx.strokeStyle = "#30363d"; ctx.fillStyle = "#8b949e"; ctx.font = "11px system-ui";
+  [0, 0.25, 0.5, 0.75, 1].forEach((v) => {
+    ctx.beginPath(); ctx.moveTo(x0, yFor(v)); ctx.lineTo(x1, yFor(v)); ctx.stroke();
+    ctx.fillText((v * 100) + "%", 6, yFor(v) + 4);
+  });
+  function line(get, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+    let started = false;
+    pts.forEach((p, i) => {
+      const v = get(p);
+      if (v === null || v === undefined) { started = false; return; }
+      if (!started) { ctx.moveTo(xs[i], yFor(v)); started = true; }
+      else ctx.lineTo(xs[i], yFor(v));
+    });
+    ctx.stroke(); ctx.lineWidth = 1;
+  }
+  line((p) => p.fairProb, "#58a6ff");
+  line((p) => p.marketPrice, "#f0883e");
+  // Dots at every point, so a single-point series is visible too.
+  pts.forEach((p, i) => {
+    if (p.fairProb !== null && p.fairProb !== undefined) {
+      ctx.fillStyle = "#58a6ff";
+      ctx.beginPath(); ctx.arc(xs[i], yFor(p.fairProb), 3, 0, Math.PI * 2); ctx.fill();
+    }
+    if (p.marketPrice !== null && p.marketPrice !== undefined) {
+      ctx.fillStyle = "#f0883e";
+      ctx.beginPath(); ctx.arc(xs[i], yFor(p.marketPrice), 3, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+  ctx.fillStyle = "#58a6ff"; ctx.fillText("— fair", x0 + 8, y0 + 12);
+  ctx.fillStyle = "#f0883e"; ctx.fillText("— market", x0 + 70, y0 + 12);
+  ctx.fillStyle = "#8b949e";
+  ctx.fillText(pts[0].at.slice(0, 19).replace("T", " "), x0, H - 6);
+  ctx.fillText(pts[pts.length - 1].at.slice(0, 19).replace("T", " "), x1 - 130, H - 6);
+}
+
+document.getElementById("chartMarket").addEventListener("change", drawChart);
+
+document.getElementById("killBtn").addEventListener("click", async () => {
+  const msg = document.getElementById("killMsg");
+  const note = document.getElementById("killNote");
+  msg.textContent = "sending…";
+  try {
+    const r = await fetch("/api/kill", { method: "POST" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    msg.textContent = "Kill switch ACTIVE — the agent will stop at the next tick.";
+    note.style.display = "none";
+    load();
+  } catch (e) {
+    note.style.display = "block";
+    note.textContent = "This dashboard is served statically (e.g. GitHub Pages), so the button cannot reach the agent. To stop the agent, create a file named KILL in the repo root — the loop checks it every tick and stops immediately.";
+    msg.textContent = "";
+  }
+});
+
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

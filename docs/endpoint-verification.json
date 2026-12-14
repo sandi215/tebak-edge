@@ -1,0 +1,104 @@
+{
+  "verifiedAt": "2026-12-02T00:58:07.363Z",
+  "results": [
+    {
+      "name": "simple/price",
+      "path": "/simple/price?ids=solana,bitcoin,ethereum&vs_currencies=usd&include_24hr_vol=true",
+      "status": 200,
+      "ms": 1712,
+      "ok": true,
+      "note": "live price SOL/BTC/ETH",
+      "sample": "keys: solana,bitcoin,ethereum | solana.usd=72.45 btc=59712 eth=1661.22"
+    },
+    {
+      "name": "market_chart",
+      "path": "/coins/solana/market_chart?vs_currency=usd&days=30",
+      "status": 200,
+      "ms": 535,
+      "ok": true,
+      "note": "30d daily prices -> realized vol",
+      "sample": "keys: prices,market_caps,total_volumes | prices points=721"
+    },
+    {
+      "name": "top_gainers_losers",
+      "path": "/coins/top_gainers_losers",
+      "status": 400,
+      "ms": 1409,
+      "ok": false,
+      "note": "watchlist candidates",
+      "sample": "error body: {\"error\":\"invalid vs_currency\"}"
+    },
+    {
+      "name": "trending",
+      "path": "/search/trending",
+      "status": 200,
+      "ms": 1097,
+      "ok": true,
+      "note": "trending coins",
+      "sample": "keys: coins,rwas,nfts,categories | coins=15 nfts=7"
+    },
+    {
+      "name": "token_price",
+      "path": "/onchain/simple/networks/solana/token_price/So11111111111111111111111111111111111111112",
+      "status": 200,
+      "ms": 1746,
+      "ok": true,
+      "note": "live long-tail token price",
+      "sample": "keys: data | {\"data\":{\"id\":\"df45604e-8cfc-4126-953a-1dacae2f32ce\",\"type\":\"simple_token_price\",\"attributes\":{\"token_prices\":{\"So11111111111111111111111111111111111111112\":\"72.530644612307041031325776164\"}}}}"
+    },
+    {
+      "name": "token",
+      "path": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112",
+      "status": 200,
+      "ms": 1395,
+      "ok": true,
+      "note": "token attributes",
+      "sample": "keys: data"
+    },
+    {
+      "name": "token_info",
+      "path": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/info",
+      "status": 200,
+      "ms": 846,
+      "ok": true,
+      "note": "Analyst+ GT score",
+      "sample": "keys: data | gt_score=undefined name=undefined"
+    },
+    {
+      "name": "top_holders",
+      "path": "/onchain/networks/solana/tokens/So11111111111111111111111111111111111111112/top_holders",
+      "status": 200,
+      "ms": 1208,
+      "ok": true,
+      "note": "Analyst+ holder concentration",
+      "sample": "keys: data | holders=undefined"
+    },
+    {
+      "name": "new_pools",
+      "path": "/onchain/networks/solana/new_pools?page=1",
+      "status": 200,
+      "ms": 2113,
+      "ok": true,
+      "note": "new pool discovery",
+      "sample": "keys: data | pools=20"
+    },
+    {
+      "name": "megafilter",
+      "path": "/onchain/pools/megafilter?networks=solana&reserve_in_usd_min=10000&page=1",
+      "status": 200,
+      "ms": 2022,
+      "ok": true,
+      "note": "Analyst-exclusive megafilter",
+      "sample": "keys: data | pools=20 meta={}"
+    },
+    {
+      "name": "ohlcv",
+      "path": "/onchain/networks/solana/pools/EV3cDkhj22nCkgcmvVamTTKk8ctUiuGm9hAAarY8iv9H/ohlcv/day?aggregate=1&limit=30",
+      "status": 200,
+      "ms": 2707,
+      "ok": true,
+      "note": "pool OHLCV (optional v1)",
+      "sample": "keys: data,meta | rows=1"
+    }
+  ]
+}

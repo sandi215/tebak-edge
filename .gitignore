@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+data/decisions.jsonl
+data/approval-queue.json
+data/spend-ledger.json
+KILL
+*.log

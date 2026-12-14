@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Will SOL close above $100 on 12 Dec 2026?",
+    "initialPriceBps": 5000,
+    "depositUsdc": 20,
+    "marketId": 2635800075048,
+    "marketPda": "CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj",
+    "signature": "2UB5DmEwBUDw3DTSXumwZ7vkYVMB2KHbwLTzLAZYzZxhTD7KAQCK4etizaH9zYBXWWvVtTT33BahX2sHB3SgEn61"
+  },
+  {
+    "name": "Will BTC close above $65,000 on 12 Dec 2026?",
+    "initialPriceBps": 5000,
+    "depositUsdc": 20,
+    "marketId": 179806327804298,
+    "marketPda": "4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt",
+    "signature": "2r2cnkvNamKt7A7FFX6dq6P1Q7Sjrqke9UR5sx6Zh2rEjKNYJk22a1VUwsfF5mRRPpwRgaTdhLi8b2Q8NK3HfSZT"
+  },
+  {
+    "name": "Will ETH close above $2,000 on 12 Dec 2026?",
+    "initialPriceBps": 5000,
+    "depositUsdc": 10,
+    "marketId": 82957144595145,
+    "marketPda": "2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB",
+    "signature": "5XAc5shqKsB2CKCvL46ty8SHkm9CNLW5woBvab3tyhkdDdwU14HE9fnSq9fCYAWMLVgQPZEMw71KvTNDz1XDxnK7"
+  }
+]

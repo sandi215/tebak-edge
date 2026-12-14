@@ -1,0 +1,970 @@
+{
+  "generatedAt": "2026-12-13T10:33:35.180Z",
+  "mode": "dry-run",
+  "wallet": "5iCsrZym65qQnEvqsZDVJ6pHpSfaKSdvJ8HTaBPY6kQ6",
+  "killSwitchActive": false,
+  "caps": {
+    "maxPerTradeMusdc": 2,
+    "maxPerDayMusdc": 10,
+    "minEdgePoints": 0.05
+  },
+  "spentTodayMusdc": 0,
+  "spentTotalMusdc": 0.998000000004,
+  "claimedTotalMusdc": 1.92547,
+  "positions": [
+    {
+      "marketPda": "CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj",
+      "question": "Will SOL close above $100 on 12 Dec 2026?",
+      "coinId": "solana",
+      "yesBalance": 0,
+      "noBalance": 0,
+      "yesPrice": null,
+      "valueMusdc": null
+    },
+    {
+      "marketPda": "4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt",
+      "question": "Will BTC close above $65,000 on 12 Dec 2026?",
+      "coinId": "bitcoin",
+      "yesBalance": 0,
+      "noBalance": 0,
+      "yesPrice": null,
+      "valueMusdc": null
+    },
+    {
+      "marketPda": "2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB",
+      "question": "Will ETH close above $2,000 on 12 Dec 2026?",
+      "coinId": "ethereum",
+      "yesBalance": 0,
+      "noBalance": 0,
+      "yesPrice": null,
+      "valueMusdc": null
+    }
+  ],
+  "positionsUnavailable": null,
+  "positionValueMusdc": null,
+  "pnlMusdc": 0.927469999996,
+  "decisions": [
+    {
+      "at": "2026-12-07T02:04:40.129Z",
+      "marketPda": "2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB",
+      "question": "Will ETH close above $2,000 on 12 Dec 2026?",
+      "coinId": "ethereum",
+      "spot": 1452.28,
+      "strike": 2000,
+      "sigma30d": 0.8345163579250381,
+      "secondsToExpiry": 467728,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "log-only",
+      "reason": "dry-run: decision logged, no transaction",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:04:40.129Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:04:40.129Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:04:39.076Z",
+      "marketPda": "4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt",
+      "question": "Will BTC close above $65,000 on 12 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 46931,
+      "strike": 65000,
+      "sigma30d": 0.7998524065745557,
+      "secondsToExpiry": 467726,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "log-only",
+      "reason": "dry-run: decision logged, no transaction",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:04:39.076Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:04:39.076Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:04:36.699Z",
+      "marketPda": "CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj",
+      "question": "Will SOL close above $100 on 12 Dec 2026?",
+      "coinId": "solana",
+      "spot": 61.47,
+      "strike": 100,
+      "sigma30d": 0.973818405491388,
+      "secondsToExpiry": 467724,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "log-only",
+      "reason": "dry-run: decision logged, no transaction",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:04:36.699Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:04:36.699Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:03:39.724Z",
+      "marketPda": "2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB",
+      "question": "Will ETH close above $2,000 on 12 Dec 2026?",
+      "coinId": "ethereum",
+      "spot": 1458.53,
+      "strike": 2000,
+      "sigma30d": 0.8314734385321446,
+      "secondsToExpiry": 467789,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market 2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:03:39.724Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:03:39.724Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:03:39.240Z",
+      "marketPda": "4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt",
+      "question": "Will BTC close above $65,000 on 12 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 47095,
+      "strike": 65000,
+      "sigma30d": 0.7954231999224359,
+      "secondsToExpiry": 467786,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market 4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:03:39.240Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:03:39.240Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:03:37.491Z",
+      "marketPda": "CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj",
+      "question": "Will SOL close above $100 on 12 Dec 2026?",
+      "coinId": "solana",
+      "spot": 61.74,
+      "strike": 100,
+      "sigma30d": 0.9717378097109766,
+      "secondsToExpiry": 467781,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:03:37.491Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:03:37.491Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:02:35.940Z",
+      "marketPda": "2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB",
+      "question": "Will ETH close above $2,000 on 12 Dec 2026?",
+      "coinId": "ethereum",
+      "spot": 1456.86,
+      "strike": 2000,
+      "sigma30d": 0.8314734385321446,
+      "secondsToExpiry": 467852,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market 2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:02:35.940Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:02:35.940Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:02:35.376Z",
+      "marketPda": "4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt",
+      "question": "Will BTC close above $65,000 on 12 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 47041,
+      "strike": 65000,
+      "sigma30d": 0.7954231999224359,
+      "secondsToExpiry": 467850,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market 4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:02:35.376Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:02:35.376Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:02:33.441Z",
+      "marketPda": "CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj",
+      "question": "Will SOL close above $100 on 12 Dec 2026?",
+      "coinId": "solana",
+      "spot": 61.64,
+      "strike": 100,
+      "sigma30d": 0.9717378097109766,
+      "secondsToExpiry": 467845,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:02:33.441Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:02:33.441Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:01:31.607Z",
+      "marketPda": "2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB",
+      "question": "Will ETH close above $2,000 on 12 Dec 2026?",
+      "coinId": "ethereum",
+      "spot": 1445.9,
+      "strike": 2000,
+      "sigma30d": 0.8314734385321446,
+      "secondsToExpiry": 467917,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market 2um1W3Zz3Bnpae4jBp9VdNrm2t5pdhH3ALo2PP1E5EGB not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:01:31.607Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:01:31.607Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:01:30.523Z",
+      "marketPda": "4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt",
+      "question": "Will BTC close above $65,000 on 12 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 46586,
+      "strike": 65000,
+      "sigma30d": 0.7954231999224359,
+      "secondsToExpiry": 467915,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market 4jVRj9Q93WKLPzu9cPMGzB5PrQzWhDgHawYQhRYwwWBt not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:01:30.523Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:01:30.523Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-07T02:01:27.250Z",
+      "marketPda": "CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj",
+      "question": "Will SOL close above $100 on 12 Dec 2026?",
+      "coinId": "solana",
+      "spot": 61.1,
+      "strike": 100,
+      "sigma30d": 0.9717378097109766,
+      "secondsToExpiry": 467913,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "market CWVbk4JKFFG9y5QXeevomLZd3pL9xKMwJcAUPLnc7rbj not in allowlist",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-07T02:01:27.250Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-07T02:01:27.250Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T12:25:43.232Z",
+      "marketPda": "tZRfkBKAKb42nFCsaBgnA5JXyHq1LT59VWquSrJ8U9h",
+      "question": "Will BTC close above $90,000 on 5 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 0,
+      "strike": 90000,
+      "sigma30d": 0,
+      "secondsToExpiry": 0,
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0,
+      "side": null,
+      "amountMusdc": 0.962735,
+      "action": "claim",
+      "reason": "claimed winnings after resolution (amount verified on-chain 13 Dec 2026 from tx token balances)",
+      "txSignature": "2WCvr3cgrrmNti7Kq9KC5R4hRr1eBwRHq31WHz7j9evSKjNsWEXhPZAJ6XbcLboFptq8yp2AGAUCiGUSE3jRQu78",
+      "coingecko": []
+    },
+    {
+      "at": "2026-12-05T12:25:41.247Z",
+      "marketPda": "tZRfkBKAKb42nFCsaBgnA5JXyHq1LT59VWquSrJ8U9h",
+      "question": "Will BTC close above $90,000 on 5 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 42337,
+      "strike": 90000,
+      "sigma30d": 0,
+      "secondsToExpiry": 0,
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "resolve",
+      "reason": "market expired, no wins (spot $42337 vs strike $90000)",
+      "txSignature": "5zAMsidm8Z5UMbTcb1FNVCaJpfFZy4JZZ5y1Nf1WWBEKag9jQn2odzKefqxWSbwqADLepykYPuwPNztnEQHob4Es",
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-05T12:25:41.247Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-05T12:25:39.077Z",
+      "marketPda": "37qvZfFW3N9gzs8da7LwLWNJ4b1gihXZZuMu1cdwB5z5",
+      "question": "Will SOL close above $200 on 5 Dec 2026?",
+      "coinId": "solana",
+      "spot": 0,
+      "strike": 200,
+      "sigma30d": 0,
+      "secondsToExpiry": 0,
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0,
+      "side": null,
+      "amountMusdc": 0.962735,
+      "action": "claim",
+      "reason": "claimed winnings after resolution (amount verified on-chain 13 Dec 2026 from tx token balances)",
+      "txSignature": "62AaeaZRp2gzKUybcjtVQm9Fh7xoFCzYriU8ywct6y9uh2pKHQKXubU67JofAmcMws9uapC8ccNxFQbXfnmPCjKo",
+      "coingecko": []
+    },
+    {
+      "at": "2026-12-05T12:25:37.184Z",
+      "marketPda": "37qvZfFW3N9gzs8da7LwLWNJ4b1gihXZZuMu1cdwB5z5",
+      "question": "Will SOL close above $200 on 5 Dec 2026?",
+      "coinId": "solana",
+      "spot": 55.52,
+      "strike": 200,
+      "sigma30d": 0,
+      "secondsToExpiry": 0,
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "resolve",
+      "reason": "market expired, no wins (spot $55.52 vs strike $200)",
+      "txSignature": "4z8JVr8MZdQ11BX6ptwPZunEeBigrkpjdaWF3dFbAoD5qftKjnef4rZf2A2HfFttM4eapyfC5bwYvq49ieGYp9RB",
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-05T12:25:37.187Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:23:00.603Z",
+      "marketPda": "tZRfkBKAKb42nFCsaBgnA5JXyHq1LT59VWquSrJ8U9h",
+      "question": "Will BTC close above $90,000 on 5 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 51209,
+      "strike": 90000,
+      "sigma30d": 0.5536973017469753,
+      "secondsToExpiry": 88627,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "execute",
+      "reason": "approved by user, executed from queue",
+      "txSignature": "216GkkLhBCT6cHczN2wTpLtPeN4WnzirSJCuTxxXsRGA2J2UWFEHmUXnJDYeX1wAJFqzFF5o8cri4XUCZPY9Z9oY",
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:20:42.211Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:20:42.211Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:22:58.742Z",
+      "marketPda": "37qvZfFW3N9gzs8da7LwLWNJ4b1gihXZZuMu1cdwB5z5",
+      "question": "Will SOL close above $200 on 5 Dec 2026?",
+      "coinId": "solana",
+      "spot": 66.99,
+      "strike": 200,
+      "sigma30d": 0.6338334609574567,
+      "secondsToExpiry": 88624,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "execute",
+      "reason": "approved by user, executed from queue",
+      "txSignature": "5RKKtuNEUWFA3oKeiBekSBjq238CnHzdBJRysT3HS61jogTSiruCui5F6o8Eic8Fg18yokUFLCRh3RnpQskFyZuy",
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:20:40.053Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:20:40.053Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:21:17.196Z",
+      "marketPda": "CNXgcxqQqNhnrfUAiDfxZm1G6qMLXsYJBcSTowUB6Jy4",
+      "question": "Will ETH close above $3,000 on 5 Dec 2026?",
+      "coinId": "ethereum",
+      "spot": 1567,
+      "strike": 3000,
+      "sigma30d": 0.6360127145479085,
+      "secondsToExpiry": 88735,
+      "fairProb": 0.001,
+      "marketPrice": 0.033935520112662376,
+      "edgePoints": 0.03293552011266232,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "edge 3.3pp below minimum 5pp",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:21:17.196Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:21:17.196Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:21:16.741Z",
+      "marketPda": "tZRfkBKAKb42nFCsaBgnA5JXyHq1LT59VWquSrJ8U9h",
+      "question": "Will BTC close above $90,000 on 5 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 51193,
+      "strike": 90000,
+      "sigma30d": 0.5536973017469753,
+      "secondsToExpiry": 88729,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "queue",
+      "reason": "queued for user approval — already in approval queue, not duplicated",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:21:16.741Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:21:16.741Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:21:15.057Z",
+      "marketPda": "37qvZfFW3N9gzs8da7LwLWNJ4b1gihXZZuMu1cdwB5z5",
+      "question": "Will SOL close above $200 on 5 Dec 2026?",
+      "coinId": "solana",
+      "spot": 67.01,
+      "strike": 200,
+      "sigma30d": 0.6338334609574567,
+      "secondsToExpiry": 88724,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "queue",
+      "reason": "queued for user approval — already in approval queue, not duplicated",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:21:15.057Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:21:15.057Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:20:43.279Z",
+      "marketPda": "CNXgcxqQqNhnrfUAiDfxZm1G6qMLXsYJBcSTowUB6Jy4",
+      "question": "Will ETH close above $3,000 on 5 Dec 2026?",
+      "coinId": "ethereum",
+      "spot": 1567.07,
+      "strike": 3000,
+      "sigma30d": 0.6360127145479085,
+      "secondsToExpiry": 88769,
+      "fairProb": 0.001,
+      "marketPrice": 0.033935520112662376,
+      "edgePoints": 0.03293552011266232,
+      "side": "no",
+      "amountMusdc": 0,
+      "action": "skip",
+      "reason": "edge 3.3pp below minimum 5pp",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:20:43.279Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:20:43.279Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:20:42.211Z",
+      "marketPda": "tZRfkBKAKb42nFCsaBgnA5JXyHq1LT59VWquSrJ8U9h",
+      "question": "Will BTC close above $90,000 on 5 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 51209,
+      "strike": 90000,
+      "sigma30d": 0.5536973017469753,
+      "secondsToExpiry": 88763,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "queue",
+      "reason": "queued for user approval",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:20:42.211Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:20:42.211Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-04T11:20:40.053Z",
+      "marketPda": "37qvZfFW3N9gzs8da7LwLWNJ4b1gihXZZuMu1cdwB5z5",
+      "question": "Will SOL close above $200 on 5 Dec 2026?",
+      "coinId": "solana",
+      "spot": 66.99,
+      "strike": 200,
+      "sigma30d": 0.6338334609574567,
+      "secondsToExpiry": 88760,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "queue",
+      "reason": "queued for user approval",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-04T11:20:40.053Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-04T11:20:40.053Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-02T01:04:23.707Z",
+      "marketPda": "CNXgcxqQqNhnrfUAiDfxZm1G6qMLXsYJBcSTowUB6Jy4",
+      "question": "Will ETH close above $3,000 on 5 Dec 2026?",
+      "coinId": "ethereum",
+      "spot": 1663.16,
+      "strike": 3000,
+      "sigma30d": 0.6889788414788415,
+      "secondsToExpiry": 298548,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "log-only",
+      "reason": "dry-run: decision logged, no transaction",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-02T01:04:23.707Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-02T01:04:23.707Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-02T01:04:22.386Z",
+      "marketPda": "tZRfkBKAKb42nFCsaBgnA5JXyHq1LT59VWquSrJ8U9h",
+      "question": "Will BTC close above $90,000 on 5 Dec 2026?",
+      "coinId": "bitcoin",
+      "spot": 59749,
+      "strike": 90000,
+      "sigma30d": 0.48789168325310767,
+      "secondsToExpiry": 298542,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "log-only",
+      "reason": "dry-run: decision logged, no transaction",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-02T01:04:22.386Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-02T01:04:22.386Z"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-02T01:04:17.313Z",
+      "marketPda": "37qvZfFW3N9gzs8da7LwLWNJ4b1gihXZZuMu1cdwB5z5",
+      "question": "Will SOL close above $200 on 5 Dec 2026?",
+      "coinId": "solana",
+      "spot": 72.5,
+      "strike": 200,
+      "sigma30d": 0.6442745350756247,
+      "secondsToExpiry": 298538,
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963,
+      "side": "no",
+      "amountMusdc": 0.499000000002,
+      "action": "log-only",
+      "reason": "dry-run: decision logged, no transaction",
+      "txSignature": null,
+      "coingecko": [
+        {
+          "endpoint": "/simple/price",
+          "fetchedAt": "2026-12-02T01:04:17.313Z"
+        },
+        {
+          "endpoint": "/coins/{id}/market_chart?days=30",
+          "fetchedAt": "2026-12-02T01:04:17.313Z"
+        }
+      ]
+    }
+  ],
+  "edgeSeries": [
+    {
+      "at": "2026-12-02T01:04:17.313Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-02T01:04:22.386Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-02T01:04:23.707Z",
+      "coinId": "ethereum",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-04T11:20:40.053Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-04T11:20:42.211Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-04T11:20:43.279Z",
+      "coinId": "ethereum",
+      "fairProb": 0.001,
+      "marketPrice": 0.033935520112662376,
+      "edgePoints": 0.03293552011266232
+    },
+    {
+      "at": "2026-12-04T11:21:15.057Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-04T11:21:16.741Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-04T11:21:17.196Z",
+      "coinId": "ethereum",
+      "fairProb": 0.001,
+      "marketPrice": 0.033935520112662376,
+      "edgePoints": 0.03293552011266232
+    },
+    {
+      "at": "2026-12-04T11:22:58.742Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-04T11:23:00.603Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-05T12:25:37.184Z",
+      "coinId": "solana",
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0
+    },
+    {
+      "at": "2026-12-05T12:25:39.077Z",
+      "coinId": "solana",
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0
+    },
+    {
+      "at": "2026-12-05T12:25:41.247Z",
+      "coinId": "bitcoin",
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0
+    },
+    {
+      "at": "2026-12-05T12:25:43.232Z",
+      "coinId": "bitcoin",
+      "fairProb": 0,
+      "marketPrice": null,
+      "edgePoints": 0
+    },
+    {
+      "at": "2026-12-07T02:01:27.250Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:01:30.523Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:01:31.607Z",
+      "coinId": "ethereum",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:02:33.441Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:02:35.376Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:02:35.940Z",
+      "coinId": "ethereum",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:03:37.491Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:03:39.240Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:03:39.724Z",
+      "coinId": "ethereum",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:04:36.699Z",
+      "coinId": "solana",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:04:39.076Z",
+      "coinId": "bitcoin",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    },
+    {
+      "at": "2026-12-07T02:04:40.129Z",
+      "coinId": "ethereum",
+      "fairProb": 0.001,
+      "marketPrice": 0.5000000010000096,
+      "edgePoints": 0.49900000100000963
+    }
+  ],
+  "queue": []
+}
