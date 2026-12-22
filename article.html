@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Built an AI Agent That Prices Prediction Markets with CoinGecko Data</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.65;color:#1a1a1a}h1{line-height:1.25}a{color:#0b5cad;word-break:break-word}code{background:#f2f2f2;padding:1px 5px;border-radius:4px}</style>
+</head><body>
+<h1>I Built an AI Agent That Prices Prediction Markets with CoinGecko Data</h1>
+<p>For the Long Tail hackathon (CoinGecko API × Superteam, AI Agents track) I built <strong>Tebak Edge</strong>: an autonomous prediction-market agent on Solana devnet that is priced entirely with CoinGecko data.</p>
+<ul>
+<li>Live dashboard: <a href="https://sandi215.github.io/tebak-edge/dashboard/">https://sandi215.github.io/tebak-edge/dashboard/</a></li>
+<li>Repo: <a href="https://github.com/sandi215/tebak-edge">https://github.com/sandi215/tebak-edge</a></li>
+<li>Demo video: <a href="https://youtu.be/fL0F7-oqMF4">https://youtu.be/fL0F7-oqMF4</a></li>
+</ul>
+<h2>The idea</h2>
+<p>Prediction markets are often priced by gut feeling. A market asking &quot;will SOL be above $200?&quot; can sit at 50% even when the spot price makes that outcome almost impossible. Tebak Edge checks that gap with real data instead of vibes.</p>
+<p>Every 60 seconds the agent:</p>
+<ol>
+<li>Reads live markets on Tebak, a prediction-market venue on Solana devnet (pm-AMM program).</li>
+<li>Pulls live spot prices (<code>GET /simple/price</code>) and 30-day price history (<code>GET /coins/{id}/market_chart?days=30</code>) from the CoinGecko API.</li>
+<li>Computes realised volatility from that history and feeds spot + volatility into a lognormal model to get a fair probability for each market.</li>
+<li>Acts only when the market price is mispriced by more than 5 percentage points.</li>
+</ol>
+<p>It also uses CoinGecko onchain endpoints — long-tail token prices, token info / GT score, holder concentration, new-pool discovery and the Analyst pool screener — to screen candidate token markets before trading. All 11 endpoints were verified live, and every decision log entry records the endpoint and fetch timestamp behind its numbers, so any decision can be replayed and audited.</p>
+<h2>Safety first: the human keeps control</h2>
+<p>An agent that can sign transactions needs hard limits. Tebak Edge runs in three modes:</p>
+<ul>
+<li><strong>dry-run</strong> (default): decisions are logged, zero transactions.</li>
+<li><strong>approve</strong>: trades queue up and execute one by one only after approval.</li>
+<li><strong>auto</strong>: executes only inside hard caps — max 2 mUSDC per trade, max 10 mUSDC per day, allowlist-only markets, and a kill switch that stops the loop immediately.</li>
+</ul>
+<h2>What it proved live (devnet, test funds)</h2>
+<p>One full cycle, every step on-chain:</p>
+<ul>
+<li>CoinGecko priced SOL and BTC far below their market strikes: fair probability 0.1% vs a market price of 50.0% — a 49.9 percentage-point edge.</li>
+<li>In approve mode the agent queued two NO trades of 0.499 mUSDC each; nothing executed without approval.</li>
+<li>After approval, both trades executed and finalized on Solana devnet.</li>
+<li>At expiry the markets resolved from CoinGecko spot prices, and the agent claimed 1.92547 mUSDC against 0.998 mUSDC spent — net +0.92747 mUSDC in test funds.</li>
+</ul>
+<p>Transaction signatures are in the repo (<code>docs/verification.md</code>) and replayable on Solana Explorer. This is devnet only with test USDC — no real money, stated plainly.</p>
+<h2>Honest backtest</h2>
+<p>Replaying the model on real 30-day CoinGecko history (456 cases across SOL/BTC/ETH) gives a Brier score of 0.1152 vs 0.25 for a naive baseline. The verdict is mixed: the sample is a downtrend and simulated P&amp;L assumes markets sit at 0.50, so I do not quote it as achievable profit. What it proves is that the model ranks outcomes sensibly and the plumbing — fetch, volatility, fair probability, decision — works end to end on real data.</p>
+<h2>What I would tell the next builder</h2>
+<p>Start from the data contract: decide which endpoint feeds which number, log the endpoint and timestamp with every decision, and verify each endpoint live before building on it. Then design the safety modes before the trading logic — dry-run by default, approval for irreversible steps, hard caps, and a kill switch. The model can be simple; the audit trail is what makes an agent trustworthy.</p>
+<p>Built with AI assistance under my direction. Data provided by CoinGecko API.</p>
+</body></html>
